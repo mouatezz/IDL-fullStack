@@ -1,0 +1,130 @@
+type University {
+    id: ID!
+    name: String!
+    location: String
+    students: [Student!]!
+}
+
+type Student {
+    id: ID!
+    firstName: String!
+    lastName: String!
+    email: String!
+    university: University!
+    studentCourses: [StudentCourse!]!
+}
+
+type Course {
+    id: ID!
+    name: String!
+    instructor: String!
+    category: String
+    schedule: String
+    studentCourses: [StudentCourse!]!
+}
+
+type StudentCourse {
+    id: ID!
+    studentId: ID!
+    course: Course!
+    student: Student!
+}
+
+input UniversityInput {
+    name: String!
+    location: String
+}
+
+input StudentInput {
+    firstName: String!
+    lastName: String!
+    email: String!
+    universityId: ID!
+}
+
+input CourseInput {
+    name: String!
+    instructor: String!
+    category: String
+    schedule: String
+}
+
+input StudentCourseInput {
+    studentId: ID!
+    courseId: ID!
+}
+
+input TranslateInput {
+    text: String!
+    targetLang: String
+}
+
+input SummarizeInput {
+    text: String!
+}
+
+type TranslateResponse {
+    input: String!
+    translated: String!
+    targetLanguage: String!
+}
+
+type SummarizeResponse {
+    input: String!
+    summary: String!
+}
+
+type Query {
+    # University queries
+    universities: [University!]!
+    university(id: ID!): University
+    
+    # Student queries
+    students: [Student!]!
+    student(id: ID!): Student
+    studentsByUniversity(universityId: ID!): [Student!]!
+    searchStudents(query: String): [Student!]!
+    
+    # Course queries
+    courses: [Course!]!
+    course(id: ID!): Course
+    searchCourses(query: String): [Course!]!
+    
+    # StudentCourse queries
+    studentCourses: [StudentCourse!]!
+    studentCourse(id: ID!): StudentCourse
+    coursesByStudent(studentId: ID!): [Course!]!
+    studentsByCourse(courseId: ID!): [Student!]!
+}
+
+type Mutation {
+    # University mutations
+    createUniversity(input: UniversityInput!): University!
+    updateUniversity(id: ID!, input: UniversityInput!): University!
+    deleteUniversity(id: ID!): Boolean!
+    
+    # Student mutations
+    createStudent(input: StudentInput!): Student!
+    updateStudent(id: ID!, input: StudentInput!): Student!
+    deleteStudent(id: ID!): Boolean!
+    
+    # Course mutations
+    createCourse(input: CourseInput!): Course!
+    updateCourse(id: ID!, input: CourseInput!): Course!
+    deleteCourse(id: ID!): Boolean!
+    
+    # StudentCourse mutations
+    enrollStudent(input: StudentCourseInput!): StudentCourse!
+    unenrollStudent(studentId: ID!, courseId: ID!): Boolean!
+    
+    # Chatbot mutations
+    translateText(input: TranslateInput!): TranslateResponse!
+    summarizeText(input: SummarizeInput!): SummarizeResponse!
+}
+
+type Subscription {
+    # Real-time subscriptions
+    studentCreated: Student!
+    courseCreated: Course!
+    enrollmentCreated: StudentCourse!
+}

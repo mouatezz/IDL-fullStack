@@ -1,0 +1,13 @@
+Django>=5.2.7
+djangorestframework>=3.14.0
+psycopg2-binary>=2.9.9
+transformers>=4.30.0
+torch>=2.0.0
+sentencepiece>=0.1.99
+protobuf>=3.20.0
+
+
+
+
+
+

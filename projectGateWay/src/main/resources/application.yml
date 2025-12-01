@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: projectGateWay
+  
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: course-service
+              uri: http://localhost:8001
+              predicates:
+                - Path=/api/courses/**
+            - id: student-service
+              uri: http://localhost:8081
+              predicates:
+                - Path=/api/students/**
+            - id: chatbot-service
+              uri: http://localhost:8002
+              predicates:
+                - Path=/api/chatbot/**
+            - id: graphql-service
+              uri: http://localhost:8088
+              predicates:
+                - Path=/api/graphql/**
+              filters:
+                - name: StripPrefix
+                  args:
+                    parts: 2
+
+# Gateway server port
+server:
+  port: 8090
